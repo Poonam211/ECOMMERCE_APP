@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Customer Dashboard</h2>
+<p>Welcome, {{ session['username'] }}!</p>
+<ul>
+    <li><a href="{{ url_for('products.product_details') }}">View Products</a></li>
+    <li><a href="{{ url_for('orders.order_history') }}">My Orders</a></li>
+</ul>
+{% endblock %}

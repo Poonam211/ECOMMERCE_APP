@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+/* Success container */
+.success-container {
+    max-width: 500px;
+    margin: 80px auto;
+    padding: 40px 30px;
+    background: linear-gradient(135deg, #ff7eb3, #ff758c); /* pink-magenta gradient */
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Heading */
+.success-container h2 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    color: #ffe066; /* soft golden accent */
+    text-shadow: 0 0 8px #ffe066, 0 0 20px #ffe066;
+}
+
+/* Message text */
+.success-container p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #fff;
+    text-shadow: 0 0 4px rgba(0,0,0,0.2);
+}
+
+/* Button */
+.btn-primary {
+    padding: 12px 30px;
+    border-radius: 50px;
+    border: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #6a11cb, #2575fc); /* purple-blue gradient button */
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #2575fc, #6a11cb);
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Animation for container */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+<div class="success-container">
+    <h2>Order Successful 🎉</h2>
+    <p>Your order has been placed successfully!</p>
+    <a href="{{ url_for('products.product_list') }}" class="btn btn-primary">Back to Products</a>
+</div>
+{% endblock %}

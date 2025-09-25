@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+/* Page background */
+body {
+    background: #e0e7ff; /* soft lavender/blue background */
+}
+
+/* Edit container */
+.edit-container {
+    max-width: 500px;
+    margin: 80px auto;
+    padding: 40px 30px;
+    background: linear-gradient(145deg, #6c5ce7, #a29bfe); /* medium-bright purple gradient */
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Heading */
+.edit-container h2 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    color: #ffeaa7; /* medium golden accent */
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+}
+
+/* Labels */
+label {
+    font-weight: bold;
+    color: #fff;
+    display: block;
+    text-align: left;
+    margin-bottom: 5px;
+}
+
+/* Input fields */
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 0 12px rgba(0,0,0,0.25);
+}
+
+/* Button */
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, #fd79a8, #e84393); /* medium-bright pink gradient */
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #e84393, #fd79a8);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+<div class="edit-container">
+    <h2>Edit Product</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label>Name</label>
+            <input type="text" name="name" class="form-control" value="{{ product.Name }}" required>
+        </div>
+        <div class="mb-3">
+            <label>Price</label>
+            <input type="number" step="0.01" name="price" class="form-control" value="{{ product.Price }}" required>
+        </div>
+        <div class="mb-3">
+            <label>Stock</label>
+            <input type="number" name="stock" class="form-control" value="{{ product.Stock }}" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+</div>
+{% endblock %}

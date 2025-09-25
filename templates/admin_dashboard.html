@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<p>Welcome, {{ session['user']['Username'] }}!</p>
+
+<div class="list-group">
+    <a href="{{ url_for('customers.customer_list') }}" class="list-group-item list-group-item-action">
+    👥 Manage Customers
+    </a>
+
+    <a href="{{ url_for('auth.manage_users') }}" class="btn btn-primary">Manage Users</a>
+    <a href="{{ url_for('orders.order_history') }}" class="list-group-item list-group-item-action">
+        📑 View All Orders
+    </a>
+</div>
+{% endblock %}

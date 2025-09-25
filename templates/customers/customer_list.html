@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Customer List</h2>
+<a href="{{ url_for('customers.add_customer') }}" class="btn btn-success mb-3">Add Customer</a>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in customers %}
+        <tr>
+            <td>{{ c.CustomerID }}</td>
+            <td>{{ c.Name }}</td>
+            <td>{{ c.Email }}</td>
+            <td>{{ c.Phone }}</td>
+            <td>
+                <a href="{{ url_for('customers.edit_customer', customer_id=c.CustomerID) }}" class="btn btn-primary btn-sm">Edit</a>
+                <a href="{{ url_for('customers.delete_customer', customer_id=c.CustomerID) }}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
